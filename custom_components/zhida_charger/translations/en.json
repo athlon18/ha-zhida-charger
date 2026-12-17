@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Zhida account",
+        "description": "Use the phone number and password of your Zhida mobile app account. Credentials are stored only in your local Home Assistant configuration.",
+        "data": {
+          "phone": "Phone number",
+          "password": "Password",
+          "corp_no": "Company code (usually keep default)"
+        }
+      },
+      "select_pile": {
+        "title": "Select charger",
+        "description": "Multiple chargers are bound to this account. Select the charger to add to Home Assistant.",
+        "data": {
+          "pile_code": "Charger"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid phone number or password",
+      "cannot_connect": "Unable to connect to the Zhida cloud service",
+      "no_piles": "No bound charger was found for this account",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This charger is already configured"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Charger status"
+      },
+      "soc": {
+        "name": "Vehicle state of charge"
+      }
+    },
+    "switch": {
+      "charging": {
+        "name": "Charging"
+      },
+      "reservation": {
+        "name": "Scheduled charging"
+      }
+    },
+    "select": {
+      "repeat": {
+        "name": "Schedule repeat",
+        "state": {
+          "daily": "Daily",
+          "once": "Once"
+        }
+      }
+    },
+    "time": {
+      "start_time": {
+        "name": "Schedule start time"
+      },
+      "end_time": {
+        "name": "Schedule end time"
+      }
+    }
+  },
+  "services": {
+    "set_schedule": {
+      "name": "Set charging schedule",
+      "description": "Configure the charging reservation window, repeat mode, and whether to start charging immediately.",
+      "fields": {
+        "start_time": {
+          "name": "Start time",
+          "description": "HH:MM, for example 22:00"
+        },
+        "end_time": {
+          "name": "End time",
+          "description": "HH:MM; 00:00 means charge until full"
+        },
+        "enabled": {
+          "name": "Enable reservation"
+        },
+        "repeat": {
+          "name": "Repeat mode",
+          "description": "daily or once"
+        },
+        "charge_now": {
+          "name": "Charge now",
+          "description": "Start charging immediately after saving the reservation"
+        }
+      }
+    }
+  }
+}

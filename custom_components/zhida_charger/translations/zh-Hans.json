@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接挚达账号",
+        "description": "使用挚达 App 的手机号和登录密码。账号密码仅保存在本机 Home Assistant 配置中。",
+        "data": {
+          "phone": "手机号",
+          "password": "登录密码",
+          "corp_no": "企业代码（通常保持默认）"
+        }
+      },
+      "select_pile": {
+        "title": "选择充电桩",
+        "description": "该账号下绑定了多个充电桩，请选择要接入 Home Assistant 的设备。",
+        "data": {
+          "pile_code": "充电桩"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "账号或密码错误",
+      "cannot_connect": "无法连接挚达云服务",
+      "no_piles": "该账号下没有找到已绑定的充电桩",
+      "unknown": "未知错误"
+    },
+    "abort": {
+      "already_configured": "该充电桩已经配置"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "充电桩状态"
+      },
+      "soc": {
+        "name": "车端电量"
+      }
+    },
+    "switch": {
+      "charging": {
+        "name": "充电"
+      },
+      "reservation": {
+        "name": "预约充电"
+      }
+    },
+    "select": {
+      "repeat": {
+        "name": "预约重复",
+        "state": {
+          "daily": "每天",
+          "once": "单次"
+        }
+      }
+    },
+    "time": {
+      "start_time": {
+        "name": "预约开始时间"
+      },
+      "end_time": {
+        "name": "预约结束时间"
+      }
+    }
+  },
+  "services": {
+    "set_schedule": {
+      "name": "设置预约充电",
+      "description": "设置充电桩的预约充电时段、重复方式和是否立即充电。",
+      "fields": {
+        "start_time": {
+          "name": "开始时间",
+          "description": "HH:MM，例如 22:00"
+        },
+        "end_time": {
+          "name": "结束时间",
+          "description": "HH:MM；00:00 表示充满即止"
+        },
+        "enabled": {
+          "name": "启用预约"
+        },
+        "repeat": {
+          "name": "重复方式",
+          "description": "daily 或 once"
+        },
+        "charge_now": {
+          "name": "立即充电",
+          "description": "是否在设置预约后立即开始充电"
+        }
+      }
+    }
+  }
+}
