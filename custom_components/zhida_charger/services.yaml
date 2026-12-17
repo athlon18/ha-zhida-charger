@@ -1,0 +1,37 @@
+set_schedule:
+  name: Set charging schedule
+  description: Configure the charging reservation window, repeat mode, and whether to start charging immediately.
+  fields:
+    start_time:
+      name: Start time
+      description: Reservation start time in HH:MM format.
+      example: "22:00"
+      selector:
+        text:
+    end_time:
+      name: End time
+      description: Reservation end time in HH:MM format. Use 00:00 to charge until full.
+      example: "08:00"
+      selector:
+        text:
+    enabled:
+      name: Enable reservation
+      description: Turn the reservation on or off while keeping the selected times.
+      selector:
+        boolean:
+    repeat:
+      name: Repeat mode
+      description: Repeat the reservation daily or only once.
+      selector:
+        select:
+          options:
+            - label: Daily
+              value: daily
+            - label: Once
+              value: once
+    charge_now:
+      name: Charge now
+      description: Start charging immediately after saving the reservation.
+      default: false
+      selector:
+        boolean:
