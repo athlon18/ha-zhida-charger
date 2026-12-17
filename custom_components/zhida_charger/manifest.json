@@ -1,0 +1,12 @@
+{
+  "domain": "zhida_charger",
+  "name": "Zhida Charger",
+  "codeowners": ["@athlon18"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/athlon18/ha-zhida-charger",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/athlon18/ha-zhida-charger/issues",
+  "requirements": ["cryptography"],
+  "version": "0.1.0"
+}
